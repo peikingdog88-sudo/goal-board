@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T06:20:00+08:00",
+  "updated_at": "2026-12-28T06:30:00+08:00",
   "owner": "sky",
   "summary": "在 Mac 上设目标，agent 干活并更新本文件；GitHub Pages 分发；手机打开或刷新即可看进度。无需云主机、无需配对、无需电脑在线观看。",
   "goals": [
@@ -8,9 +8,9 @@
       "title": "Siri 晨间管家 v1：HomePod 闹钟唤醒 + AI 晨报",
       "subtitle": "3 天内交付；非设备部分已基本完成，真机链路待网络恢复与快捷指令导入",
       "status": "in_progress",
-      "percent": 68,
+      "percent": 73,
       "current": "HomePod 闹钟确认：00:30 和 12:30 两个一次性闹钟（铃声、存在 HomePod）；MorningStudio 自定义晨报（网页+两版音频）已生成；Mac 兜底播放器已启动；HomePod 全自动连播仍被 iPhone 镜像失败/Home 自动化只能在 iPhone 上建/AP 隔离限制卡住。",
-      "next": "用户醒来解锁 iPhone 后：在 iPhone Home App 建“播放播客/媒体”自动化，或入睡前用 iPhone 睡眠闹钟+快捷指令自动 AirPlay；核对闹钟是否要改成 1:00；到点先用 HomePod 闹钟+手机/Mac 播放兜底。",
+      "next": "用户醒来解锁 iPhone 后：把 Podcast feed 加进 Apple Podcasts，并在家庭 App 建 12:30/00:30 的“播放播客”自动化；明早先用 HomePod 闹钟 + 手机/Mac 播放兜底。",
       "blockers": [
         "HomePod 原生闹钟不能播放自定义音频/运行快捷指令；闹钟媒体只有铃声/环境声/Apple Music。",
         "Mac Home App 的“添加自动化”是灰色，不能创建 HomeKit 自动化；iPhone Mirroring 连接失败（iPhone 未靠近/未解锁）。",
@@ -29,6 +29,12 @@
           "title": "MorningStudio 自定义晨报小程序（网页+音频+Mac 兜底）",
           "status": "doing",
           "note": "内容/新闻/待办可编辑；两版音频（12:30/00:30）已生成；Mac 兜底播放已启动；HomePod 自动播放暂未打通。"
+        },
+        {
+          "id": "podcast",
+          "title": "MorningStudio Podcast feed（未来全自动：HomePod 自动播最新一集）",
+          "status": "doing",
+          "note": "feed/封面/两集 mp3 已上线并验证 200；还需 iPhone 上订阅 + 家庭 App 自动化（今晚 iPhone 镜像失败，做不了）。"
         },
         {
           "id": "homepod-alarms",
@@ -106,6 +112,10 @@
         }
       ],
       "events": [
+        {
+          "time": "2026-12-28T06:30:00+08:00",
+          "text": "Podcast feed 上线：https://peikingdog88-sudo.github.io/goal-board/morning/feed.xml（封面+两集 mp3，HTTP 200）；未来可在 iPhone 家庭 App 自动播最新一集。"
+        },
         {
           "time": "2026-12-28T06:20:00+08:00",
           "text": "Home App 找到 HomePod 闹钟 00:30/12:30；MorningStudio 生成两版音频（含真实新闻/天气/自定义待办/合成音乐）；Mac 兜底播放器启动；HomePod 全自动仍待 iPhone 侧自动化。"
