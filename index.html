@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>目标进度看板</title>
+<style>
+  :root { color-scheme: dark; --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --blue:#58a6ff; --green:#3fb950; --amber:#d29922; --red:#f85149; --purple:#bc8cff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+  main { max-width: 760px; margin: 0 auto; padding: 22px 16px calc(48px + env(safe-area-inset-bottom)); }
+  header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:8px; }
+  h1 { font-size: 1.55rem; margin: 0 0 4px; letter-spacing:.01em; }
+  .sub { color:var(--muted); font-size:.86rem; margin:0; }
+  .refresh { flex:0 0 auto; background:#21262d; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 13px; font:inherit; font-size:.88rem; cursor:pointer; }
+  .refresh:active { transform: translateY(1px); }
+  .meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0 4px; color:var(--muted); font-size:.8rem; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--green); display:inline-block; }
+  .dot.off { background:var(--red); }
+  .banner { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin:12px 0 16px; color:var(--muted); font-size:.86rem; }
+  .banner b { color:var(--text); font-weight:600; }
+  .goal { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px 16px; margin:16px 0; }
+  .goal-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .goal h2 { font-size: 1.16rem; margin:0 0 4px; line-height:1.4; }
+  .goal .goal-sub { color:var(--muted); font-size:.83rem; margin:0; }
+  .badge { flex:0 0 auto; font-size:.75rem; border-radius:999px; padding:3px 9px; border:1px solid transparent; white-space:nowrap; }
+  .badge.in_progress { color:var(--blue); border-color:#388bfd66; background:#388bfd1a; }
+  .badge.blocked { color:var(--red); border-color:#f8514966; background:#f851491a; }
+  .badge.done { color:var(--green); border-color:#3fb95066; background:#3fb9501a; }
+  .progress { height:8px; border-radius:999px; background:#21262d; overflow:hidden; margin:14px 0 6px; }
+  .progress > i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#2f81f7,#58a6ff); width:0; transition:width .4s ease; }
+  .pct-row { display:flex; justify-content:space-between; color:var(--muted); font-size:.78rem; margin-bottom:4px; }
+  .current { margin:14px 0 0; font-size:.94rem; }
+  .current .k, .next .k { color:var(--muted); font-size:.78rem; display:block; margin-bottom:3px; }
+  .next { margin:12px 0 0; font-size:.94rem; }
+  .blockers { margin:14px 0 0; padding:11px 13px; background:#f8514910; border:1px solid #f8514940; border-radius:12px; font-size:.88rem; }
+  .blockers .k { color:#ff8a80; font-size:.78rem; display:block; margin-bottom:3px; }
+  .blockers ul { margin:0; padding-left:1.15rem; }
+  .blockers li { margin:2px 0; }
+  h3 { font-size:.82rem; color:var(--muted); text-transform:uppercase; letter-spacing:.09em; margin:20px 0 8px; font-weight:600; }
+  .tasks { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+  .task { display:flex; align-items:flex-start; gap:10px; padding:10px 11px; border:1px solid var(--line); border-radius:12px; background:#0f141b; }
+  .task .ico { flex:0 0 auto; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.72rem; margin-top:1px; border:1px solid var(--line); color:var(--muted); }
+  .task.done .ico { color:#0d1117; background:var(--green); border-color:var(--green); }
+  .task.doing .ico { color:#0d1117; background:var(--blue); border-color:var(--blue); }
+  .task.blocked .ico { color:#0d1117; background:var(--red); border-color:var(--red); }
+  .task.cancelled .ico { color:var(--muted); background:#21262d; }
+  .task-body { min-width:0; flex:1; }
+  .task-title { font-size:.92rem; line-height:1.45; }
+  .task-note { color:var(--muted); font-size:.8rem; line-height:1.5; margin-top:2px; }
+  .task-status { flex:0 0 auto; font-size:.72rem; color:var(--muted); margin-top:2px; }
+  .task.done .task-title { color:#b7c3ce; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .links a { color:var(--blue); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 11px; font-size:.82rem; background:#0f141b; }
+  .events { margin:0; padding:0; list-style:none; }
+  .events li { display:flex; gap:10px; font-size:.84rem; padding:7px 0; border-bottom:1px dashed #21262d; }
+  .events li:last-child { border-bottom:0; }
+  .events time { color:var(--muted); flex:0 0 auto; font-variant-numeric: tabular-nums; font-size:.76rem; padding-top:1px; }
+  .error { background:#f851491a; border:1px solid #f8514966; color:#ffb4ac; border-radius:12px; padding:12px 14px; margin:14px 0; font-size:.88rem; display:none; }
+  .empty { color:var(--muted); text-align:center; padding:40px 0; }
+  footer { color:var(--muted); font-size:.78rem; margin-top:26px; line-height:1.7; }
+  footer a { color:var(--blue); }
+  @media (min-width: 640px) { main { padding: 34px 24px 60px; } h1 { font-size:1.8rem; } .goal { padding:22px 22px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>目标进度看板</h1>
+      <p class="sub">Mac 上的 agent 更新 → 云端页面分发 → 手机打开/刷新即可看</p>
+    </div>
+    <button class="refresh" id="refresh" type="button">刷新</button>
+  </header>
+
+  <div class="meta">
+    <span><span class="dot" id="liveDot"></span> <span id="liveText">正在读取…</span></span>
+    <span id="updated"></span>
+  </div>
+
+  <div class="banner">
+    <b>这不是会话同步，是目标同步。</b>你在电脑上设目标、agent 干活并写进度；手机只读进度、阻塞项和下一步。看页面不需要电脑开机或联网；只有“更新进度”时需要电脑上的 agent 在跑。公开页面请勿放密钥/隐私。
+  </div>
+
+  <div class="error" id="error"></div>
+  <div id="goals"><div class="empty">正在加载目标…</div></div>
+
+  <footer>
+    数据源：<a href="https://github.com/peikingdog88-sudo/goal-board/blob/main/progress.json" target="_blank" rel="noopener">progress.json</a>（每 20 秒自动刷新一次；也可以手动点“刷新”）。<br>
+    更新方式见 <a href="https://github.com/peikingdog88-sudo/goal-board/blob/main/README.md" target="_blank" rel="noopener">README</a>；当前项目：<a href="https://peikingdog88-sudo.github.io/siri-home-companion-public/" target="_blank" rel="noopener">Siri 晨间管家</a>。
+  </footer>
+</main>
+<script>
+(function () {
+  const STATUS_LABEL = { done: '已完成', doing: '进行中', blocked: '阻塞', todo: '待办', cancelled: '已放弃' };
+  const STATUS_ICO = { done: '✓', doing: '◐', blocked: '!', todo: '·', cancelled: '×' };
+  const GOAL_LABEL = { in_progress: '进行中', blocked: '有阻塞', done: '已完成' };
+  const goalsEl = document.getElementById('goals');
+  const errorEl = document.getElementById('error');
+  const updatedEl = document.getElementById('updated');
+  const liveDot = document.getElementById('liveDot');
+  const liveText = document.getElementById('liveText');
+  let timer = null;
+  let loading = false;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function fmtTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d)) return iso;
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getMonth() + 1}月${d.getDate()}日 ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function render(data) {
+    if (!data || !Array.isArray(data.goals)) throw new Error('progress.json 格式不对');
+    errorEl.style.display = 'none';
+    updatedEl.textContent = data.updated_at ? `数据更新于 ${fmtTime(data.updated_at)}` : '';
+    if (!data.goals.length) {
+      goalsEl.innerHTML = '<div class="empty">还没有目标。在电脑上对 agent 说“设一个目标…”即可。</div>';
+      return;
+    }
+    goalsEl.innerHTML = data.goals.map(g => {
+      const pct = Math.max(0, Math.min(100, Number(g.percent) || 0));
+      const tasks = (g.tasks || []).map(t => {
+        const st = t.status || 'todo';
+        return `<li class="task ${esc(st)}">
+          <span class="ico">${STATUS_ICO[st] || '·'}</span>
+          <div class="task-body">
+            <div class="task-title">${esc(t.title)}</div>
+            ${t.note ? `<div class="task-note">${esc(t.note)}</div>` : ''}
+          </div>
+          <span class="task-status">${esc(STATUS_LABEL[st] || st)}</span>
+        </li>`;
+      }).join('');
+      const blockers = (g.blockers || []).length ? `<div class="blockers"><span class="k">当前阻塞</span><ul>${g.blockers.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>` : '';
+      const links = (g.links || []).length ? `<div class="links">${g.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : '';
+      const events = (g.events || []).length ? `<h3>最近进展</h3><ul class="events">${g.events.slice(0, 8).map(e => `<li><time>${esc(fmtTime(e.time))}</time><span>${esc(e.text)}</span></li>`).join('')}</ul>` : '';
+      return `<section class="goal">
+        <div class="goal-head">
+          <div><h2>${esc(g.title)}</h2>${g.subtitle ? `<p class="goal-sub">${esc(g.subtitle)}</p>` : ''}</div>
+          <span class="badge ${esc(g.status || 'in_progress')}">${esc(GOAL_LABEL[g.status] || g.status || '进行中')}</span>
+        </div>
+        <div class="progress"><i style="width:${pct}%"></i></div>
+        <div class="pct-row"><span>${pct}%</span><span>${esc(g.status === 'blocked' ? '有阻塞' : (g.status === 'done' ? '已完成' : '推进中'))}</span></div>
+        ${g.current ? `<p class="current"><span class="k">现在在做什么</span>${esc(g.current)}</p>` : ''}
+        ${g.next ? `<p class="next"><span class="k">下一步</span>${esc(g.next)}</p>` : ''}
+        ${blockers}
+        ${tasks ? `<h3>任务清单</h3><ul class="tasks">${tasks}</ul>` : ''}
+        ${links}
+        ${events}
+      </section>`;
+    }).join('');
+  }
+  async function load() {
+    if (loading) return;
+    loading = true;
+    try {
+      const res = await fetch('progress.json?ts=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      render(data);
+      liveDot.classList.remove('off');
+      liveText.textContent = '已连接 · 每 20 秒自动刷新';
+      document.title = '目标进度 · ' + (data.goals[0] ? data.goals[0].title : '看板');
+    } catch (err) {
+      errorEl.textContent = '读取进度失败：' + err.message + '。稍后再试或点“刷新”。';
+      errorEl.style.display = 'block';
+      liveDot.classList.add('off');
+      liveText.textContent = '连接失败';
+    } finally {
+      loading = false;
+    }
+  }
+  document.getElementById('refresh').addEventListener('click', load);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+  load();
+  timer = setInterval(() => { if (!document.hidden) load(); }, 20000);
+})();
+</script>
+</body>
+</html>
