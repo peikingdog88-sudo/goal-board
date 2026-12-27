@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>MorningStudio 每日晨报</title>
+    <link>https://peikingdog88-sudo.github.io/goal-board/</link>
+    <language>zh-cn</language>
+    <copyright>Personal morning briefing</copyright>
+    <itunes:author>MorningStudio</itunes:author>
+    <itunes:summary>自定义 HomePod 晨报：报时、天气、新闻、待办和音乐提示。</itunes:summary>
+    <description>自定义 HomePod 晨报：报时、天气、新闻、待办和音乐提示。</description>
+    <itunes:image href="https://peikingdog88-sudo.github.io/goal-board/morning/cover.jpg" />
+    <itunes:category text="News" />
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:owner><itunes:name>MorningStudio</itunes:name><itunes:email>noreply@example.com</itunes:email></itunes:owner>
+    <image><url>https://peikingdog88-sudo.github.io/goal-board/morning/cover.jpg</url><title>MorningStudio 每日晨报</title><link>https://peikingdog88-sudo.github.io/goal-board/</link></image>
+    <item>
+      <title>12:30 午间版：报时 + 网易云提示 + 新闻 + 待办</title>
+      <description>中午好。报时、天气、当天新闻、待办，以及网易云“我喜欢的音乐”的播放提示。</description>
+      <itunes:summary>中午好。报时、天气、当天新闻、待办，以及网易云“我喜欢的音乐”的播放提示。</itunes:summary>
+      <itunes:duration>240</itunes:duration>
+      <enclosure url="https://peikingdog88-sudo.github.io/goal-board/morning/morning-1230.mp3" length="4801005" type="audio/mpeg" />
+      <guid isPermaLink="false">morningstudio-1230-20261228</guid>
+      <pubDate>Mon, 28 Dec 2026 06:25:57 +0800</pubDate>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>00:30 凌晨版：报时 + 网易云提示 + 新闻 + 待办</title>
+      <description>凌晨好。报时、天气、当天新闻、待办，以及网易云“我喜欢的音乐”的播放提示。</description>
+      <itunes:summary>凌晨好。报时、天气、当天新闻、待办，以及网易云“我喜欢的音乐”的播放提示。</itunes:summary>
+      <itunes:duration>240</itunes:duration>
+      <enclosure url="https://peikingdog88-sudo.github.io/goal-board/morning/morning-0030.mp3" length="4801005" type="audio/mpeg" />
+      <guid isPermaLink="false">morningstudio-0030-20261228</guid>
+      <pubDate>Mon, 28 Dec 2026 06:25:57 +0800</pubDate>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
