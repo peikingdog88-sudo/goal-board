@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T04:40:00+08:00",
+  "updated_at": "2026-12-28T04:42:00+08:00",
   "owner": "sky",
   "summary": "在 Mac 上设目标，agent 干活并更新本文件；GitHub Pages 分发；手机打开或刷新即可看进度。无需云主机、无需配对、无需电脑在线观看。",
   "goals": [
@@ -8,7 +8,7 @@
       "title": "Siri 晨间管家 v1：HomePod 闹钟唤醒 + AI 晨报",
       "subtitle": "3 天内交付；非设备部分已基本完成，真机链路待网络恢复与快捷指令导入",
       "status": "in_progress",
-      "percent": 62,
+      "percent": 63,
       "current": "离线脚本、快捷指令、手机公开页、演示音频已完成；正在解决手机看项目与目标进度；真机测试等 AP 隔离解除。",
       "next": "关闭路由器 AP/客户端隔离 → 锁屏 iPhone → 设一个近时间闹钟 → 导入快捷指令并跑通日志桥 → Health/Outlook 数据。",
       "blockers": [
@@ -18,28 +18,106 @@
         "Health 无真实导出；Outlook 无 ICS/Graph；Apple Watch 型号/Apple Music 未确认。"
       ],
       "tasks": [
-        { "id": "goal-board", "title": "云端目标进度看板（手机刷新看进度）", "status": "done", "note": "本页；Mac 上 agent 写 progress.json → GitHub Pages → 手机刷新/20 秒自动刷新。" },
-        { "id": "public-mirror", "title": "公开脱敏项目镜像 + 手机首页 + 演示 MP3", "status": "done", "note": "DS App 已验证能读公开仓库目录；m4a 抓取失败已用 MP3 解决。" },
-        { "id": "offline-toolchain", "title": "晨报/睡眠/混音/Apple 日历脚本 + 12 快捷指令结构 + 自测 19 项", "status": "done", "note": "离线可复现；真实 Health/Outlook/设备数据未验。" },
-        { "id": "icloud-log-bridge", "title": "iCloud 日志桥（快捷指令 → SiriLogs → Mac 读取）", "status": "doing", "note": "脚本/快捷指令已构建；待导入运行与真实日志。" },
-        { "id": "sleep-health", "title": "真实睡眠数据（Health 导出 → 睡眠报告）", "status": "doing", "note": "解析器与合成样例已验证；等真实 Health 导出。" },
-        { "id": "outlook-calendar", "title": "Outlook 日历接入", "status": "todo", "note": "本地 Apple 日历读取已可用；Outlook 还需 ICS/Graph。" },
-        { "id": "homepod-wake", "title": "HomePod 真机唤醒：闹钟停止自动化 / 关 Snooze / 音频路由", "status": "blocked", "note": "被网络隔离和 1:00 闹钟未设卡住；HomePod 自带闹钟不能跑快捷指令。" },
-        { "id": "watch-notifications", "title": "Apple Watch LTE 入口 + 通知摘要", "status": "todo", "note": "手表快捷指令与通知收集已构建；Watch 型号/通知权限待确认。" },
-        { "id": "github-plan", "title": "GitHub 私有/公开仓库 + 3 天/人日计划 + 用户待办", "status": "done", "note": "私有完整版 + 公开脱敏版；iCloud 顶层快照与 zip。" },
-        { "id": "dsh-mobile-sync", "title": "DSH 手机同步（dsh-carry / dsh-zen-remote）", "status": "cancelled", "note": "实测是远程控制 Mac，不是真同步；外网受 Tailscale 证书/Cloudflare 429 阻挡；已全部卸载，改用本进度看板。" }
+        {
+          "id": "goal-board",
+          "title": "云端目标进度看板（手机刷新看进度）",
+          "status": "done",
+          "note": "本页；Mac 上 agent 写 progress.json → GitHub Pages → 手机刷新/20 秒自动刷新。"
+        },
+        {
+          "id": "public-mirror",
+          "title": "公开脱敏项目镜像 + 手机首页 + 演示 MP3",
+          "status": "done",
+          "note": "DS App 已验证能读公开仓库目录；m4a 抓取失败已用 MP3 解决。"
+        },
+        {
+          "id": "offline-toolchain",
+          "title": "晨报/睡眠/混音/Apple 日历脚本 + 12 快捷指令结构 + 自测 19 项",
+          "status": "done",
+          "note": "离线可复现；真实 Health/Outlook/设备数据未验。"
+        },
+        {
+          "id": "icloud-log-bridge",
+          "title": "iCloud 日志桥（快捷指令 → SiriLogs → Mac 读取）",
+          "status": "doing",
+          "note": "脚本/快捷指令已构建；待导入运行与真实日志。"
+        },
+        {
+          "id": "sleep-health",
+          "title": "真实睡眠数据（Health 导出 → 睡眠报告）",
+          "status": "doing",
+          "note": "解析器与合成样例已验证；等真实 Health 导出。"
+        },
+        {
+          "id": "outlook-calendar",
+          "title": "Outlook 日历接入",
+          "status": "todo",
+          "note": "本地 Apple 日历读取已可用；Outlook 还需 ICS/Graph。"
+        },
+        {
+          "id": "homepod-wake",
+          "title": "HomePod 真机唤醒：闹钟停止自动化 / 关 Snooze / 音频路由",
+          "status": "blocked",
+          "note": "被网络隔离和 1:00 闹钟未设卡住；HomePod 自带闹钟不能跑快捷指令。"
+        },
+        {
+          "id": "watch-notifications",
+          "title": "Apple Watch LTE 入口 + 通知摘要",
+          "status": "todo",
+          "note": "手表快捷指令与通知收集已构建；Watch 型号/通知权限待确认。"
+        },
+        {
+          "id": "github-plan",
+          "title": "GitHub 私有/公开仓库 + 3 天/人日计划 + 用户待办",
+          "status": "done",
+          "note": "私有完整版 + 公开脱敏版；iCloud 顶层快照与 zip。"
+        },
+        {
+          "id": "dsh-mobile-sync",
+          "title": "DSH 手机同步（dsh-carry / dsh-zen-remote）",
+          "status": "cancelled",
+          "note": "实测是远程控制 Mac，不是真同步；外网受 Tailscale 证书/Cloudflare 429 阻挡；已全部卸载，改用本进度看板。"
+        }
       ],
       "links": [
-        { "label": "项目手机首页", "url": "https://peikingdog88-sudo.github.io/siri-home-companion-public/" },
-        { "label": "公开仓库", "url": "https://github.com/peikingdog88-sudo/siri-home-companion-public" },
-        { "label": "演示音频 MP3", "url": "https://peikingdog88-sudo.github.io/siri-home-companion-public/demo/morning-demo.mp3" }
+        {
+          "label": "项目手机首页",
+          "url": "https://peikingdog88-sudo.github.io/siri-home-companion-public/"
+        },
+        {
+          "label": "公开仓库",
+          "url": "https://github.com/peikingdog88-sudo/siri-home-companion-public"
+        },
+        {
+          "label": "演示音频 MP3",
+          "url": "https://peikingdog88-sudo.github.io/siri-home-companion-public/demo/morning-demo.mp3"
+        }
       ],
       "events": [
-        { "time": "2026-12-28T03:10:00+08:00", "text": "公开手机首页、演示音频与 iCloud 顶层同步完成；DS App 能读公开仓库。" },
-        { "time": "2026-12-28T03:56:00+08:00", "text": "补 MP3 与项目目录树；DS App 确认能看到项目目录，但读不到 Mac 本地。" },
-        { "time": "2026-12-28T04:25:00+08:00", "text": "试 dsh-carry：iPhone 浏览器可扫码，但 Tailscale/Cloudflare 外网通道均失败。" },
-        { "time": "2026-12-28T04:31:00+08:00", "text": "试 dsh-zen-remote 前确认需求：不是真同步，而是远程控制；停止折腾并卸载两个插件。" },
-        { "time": "2026-12-28T04:40:00+08:00", "text": "改用云端目标进度看板：电脑上 agent 更新 JSON，手机刷新/自动刷新看目标完成情况。" }
+        {
+          "time": "2026-12-28T04:42:00+08:00",
+          "text": "目标看板已上线：GitHub Pages 页面与 progress.json 均返回 200；之后每完成一步更新并 push，手机刷新即可看到。"
+        },
+        {
+          "time": "2026-12-28T03:10:00+08:00",
+          "text": "公开手机首页、演示音频与 iCloud 顶层同步完成；DS App 能读公开仓库。"
+        },
+        {
+          "time": "2026-12-28T03:56:00+08:00",
+          "text": "补 MP3 与项目目录树；DS App 确认能看到项目目录，但读不到 Mac 本地。"
+        },
+        {
+          "time": "2026-12-28T04:25:00+08:00",
+          "text": "试 dsh-carry：iPhone 浏览器可扫码，但 Tailscale/Cloudflare 外网通道均失败。"
+        },
+        {
+          "time": "2026-12-28T04:31:00+08:00",
+          "text": "试 dsh-zen-remote 前确认需求：不是真同步，而是远程控制；停止折腾并卸载两个插件。"
+        },
+        {
+          "time": "2026-12-28T04:40:00+08:00",
+          "text": "改用云端目标进度看板：电脑上 agent 更新 JSON，手机刷新/自动刷新看目标完成情况。"
+        }
       ]
     }
   ]
